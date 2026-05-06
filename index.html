@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz HTML</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .quiz-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        .result {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Quiz HTML</h1>
+
+    <form id="quizForm">
+        
+        <div class="question">
+            <p>1. Ce face tag-ul &lt;title&gt;?</p>
+            <label><input type="radio" name="q1" value="a"> Afișează titlul în pagină</label><br>
+            <label><input type="radio" name="q1" value="b"> Setează titlul tab-ului browserului</label><br>
+            <label><input type="radio" name="q1" value="c"> Creează un heading</label><br>
+            <label><input type="radio" name="q1" value="d"> Adaugă stil paginii</label>
+        </div>
+
+        <div class="question">
+            <p>2. Care este rolul tag-ului &lt;a&gt;?</p>
+            <label><input type="radio" name="q2" value="a"> Creează liste</label><br>
+            <label><input type="radio" name="q2" value="b"> Creează link-uri</label><br>
+            <label><input type="radio" name="q2" value="c"> Adaugă imagini</label><br>
+            <label><input type="radio" name="q2" value="d"> Formatează text</label>
+        </div>
+
+        <div class="question">
+            <p>3. Ce face tag-ul &lt;img&gt;?</p>
+            <label><input type="radio" name="q3" value="a"> Creează un paragraf</label><br>
+            <label><input type="radio" name="q3" value="b"> Inserează o imagine</label><br>
+            <label><input type="radio" name="q3" value="c"> Creează un tabel</label><br>
+            <label><input type="radio" name="q3" value="d"> Adaugă stil CSS</label>
+        </div>
+
+        <div class="question">
+            <p>4. Care este rolul tag-ului &lt;form&gt;?</p>
+            <label><input type="radio" name="q4" value="a"> Creează un formular pentru input</label><br>
+            <label><input type="radio" name="q4" value="b"> Creează un tabel</label><br>
+            <label><input type="radio" name="q4" value="c"> Creează o listă</label><br>
+            <label><input type="radio" name="q4" value="d"> Creează un link</label>
+        </div>
+
+        <div class="question">
+            <p>5. Ce face tag-ul &lt;h1&gt;?</p>
+            <label><input type="radio" name="q5" value="a"> Creează cel mai mare heading</label><br>
+            <label><input type="radio" name="q5" value="b"> Creează un paragraf</label><br>
+            <label><input type="radio" name="q5" value="c"> Creează un link</label><br>
+            <label><input type="radio" name="q5" value="d"> Creează o imagine</label>
+        </div>
+
+        <button type="button" onclick="checkAnswers()">Verifică răspunsurile</button>
+    </form>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function checkAnswers() {
+    let score = 0;
+
+    const answers = {
+        q1: "b",
+        q2: "b",
+        q3: "b",
+        q4: "a",
+        q5: "a"
+    };
+
+    for (let q in answers) {
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    document.getElementById("result").innerText =
+        "Ai obținut " + score + " din 5 puncte!";
+}
+</script>
+
+</body>
+</html>
